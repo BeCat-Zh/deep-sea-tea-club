@@ -1,9 +1,7 @@
-# This repository contains only the MIT placeholder edition.
+# Keep only the public game redirect and its repository metadata.
 /*
 !/.gitignore
 !/.nojekyll
 !/index.html
-!/mit.html
 !/README.md
 !/LICENSE
-!/ASSET-NOTICE.md
