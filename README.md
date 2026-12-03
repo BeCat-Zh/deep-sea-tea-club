@@ -6,7 +6,9 @@
 
 ## 游玩
 
-双击 `index.html` 可以离线试玩。开发时可以在当前目录运行 `python -m http.server 8000 --bind 127.0.0.1`，再打开 <http://127.0.0.1:8000/>。网页无需登录、安装依赖或构建。
+[完整原画试玩](https://deep-sea-tea-club.bubblymirth128.chatgpt.site/) · [MIT 开源占位版](https://becat-zh.github.io/deep-sea-tea-club/mit.html)
+
+双击 `mit.html` 可以离线试玩。开发时可以在当前目录运行 `python -m http.server 8000 --bind 127.0.0.1`，再打开 <http://127.0.0.1:8000/mit.html>。网页无需登录、安装依赖或构建。
 
 | 操作 | 键盘 |
 | --- | --- |
@@ -22,6 +24,6 @@
 
 ## 维护与部署
 
-`index.html` 包含全部 HTML、CSS 和 JavaScript。角色数据位于 `CREW`，骨点和动作位于 `BIND` 与 `CLIPS`，配乐位于 `LIBRETTO`。保留页面内现有制作人署名及许可声明。
+`mit.html` 包含全部 HTML、CSS 和 JavaScript。角色数据位于 `CREW`，骨点和动作位于 `BIND` 与 `CLIPS`，配乐位于 `LIBRETTO`。保留页面内现有制作人署名及许可声明。
 
-GitHub Pages 使用 `main` 分支根目录和 `.nojekyll`，无需额外构建脚本。上线后玩家可直接访问 `https://<用户名>.github.io/<仓库名>/`。原画、衍生贴图、还原工具和包含原画的 HTML 在独立工作区维护。MIT 仓库的 `index.html` 仅使用几何占位素材。
+GitHub Pages 使用 `main` 分支根目录和 `.nojekyll`，无需额外构建脚本。GitHub Pages 根目录的 `index.html` 跳转到独立托管的完整原画试玩。原画、衍生贴图、还原工具和包含原画的 HTML 在独立工作区维护。MIT 仓库的 `mit.html` 仅使用几何占位素材。
