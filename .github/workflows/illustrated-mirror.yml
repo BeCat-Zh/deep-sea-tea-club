@@ -30,9 +30,16 @@ jobs:
           cp index.html LICENSE pages-output/
           cp LICENSE pages-output/play/LICENSE
           curl --compressed --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/" -o pages-output/play/index.html
-          wc -c pages-output/play/index.html
-          grep -Eo '<title>[^<]{1,200}</title>|data:image/webp;base64,' pages-output/play/index.html | sort | uniq -c || true
-          sha256sum pages-output/play/index.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          page = Path('pages-output/play/index.html')
+          html = page.read_bytes()
+          # The public host may append a host-specific Cloudflare script.
+          injected = rb'<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument\|\|\(a\.contentWindow&&a\.contentWindow\.document\);(?:(?!</script>).)*__CF\$cv\$params(?:(?!</script>).)*</script>'
+          page.write_bytes(re.sub(injected, b'', html, count=1, flags=re.S))
+          PY
           printf '%s  %s\n' "$GAME_SHA256" pages-output/play/index.html | sha256sum --check
           curl --compressed --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/ASSET-NOTICE.md" -o pages-output/play/ASSET-NOTICE.md
       - uses: actions/upload-pages-artifact@v3
