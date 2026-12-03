@@ -2,9 +2,9 @@
 
 **制作人：Brucie布鲁西**
 
-[打开完整原画版](https://becat-zh.github.io/deep-sea-tea-club/) · 六位角色，四条航线。用浏览器打开即可游玩，无需登录或安装。
+[中国大陆试玩入口](https://becat-zh.github.io/deep-sea-tea-club/play/) · [原站试玩入口](https://deep-sea-tea-club.bubblymirth128.chatgpt.site/)
 
-[备用试玩镜像](https://becat-zh.github.io/deep-sea-tea-club/play/) · 同一完整原画版，可用于原站无法打开时。
+两个入口均提供完整原画版。六位角色，四条航线。用浏览器打开即可游玩，无需登录或安装。
 
 | 操作 | 键盘 |
 | --- | --- |
