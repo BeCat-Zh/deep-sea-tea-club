@@ -1,6 +1,9 @@
 name: Deploy the illustrated game mirror
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/illustrated-mirror.yml]
 permissions:
   contents: read
   pages: write
@@ -26,9 +29,12 @@ jobs:
           mkdir -p pages-output/play
           cp index.html LICENSE pages-output/
           cp LICENSE pages-output/play/LICENSE
-          curl --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/" -o pages-output/play/index.html
+          curl --compressed --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/" -o pages-output/play/index.html
+          wc -c pages-output/play/index.html
+          grep -Eo '<title>[^<]{1,200}</title>|data:image/webp;base64,' pages-output/play/index.html | sort | uniq -c || true
+          sha256sum pages-output/play/index.html
           printf '%s  %s\n' "$GAME_SHA256" pages-output/play/index.html | sha256sum --check
-          curl --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/ASSET-NOTICE.md" -o pages-output/play/ASSET-NOTICE.md
+          curl --compressed --fail --silent --show-error --location --retry 3 --max-time 45 "$PUBLISHED_GAME/ASSET-NOTICE.md" -o pages-output/play/ASSET-NOTICE.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: pages-output
